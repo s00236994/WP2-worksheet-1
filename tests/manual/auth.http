@@ -19,6 +19,17 @@ content-type: application/json
     "email": "joe@bloggs.com",
     "password": "pasadfdfdfsdf"
 }
+
+###
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}
 ###
 
 @accessToken = {{login.response.body.token}}
@@ -32,7 +43,3 @@ Authorization: Bearer {{accessToken}}
 GET {{endpoint}}/auth/me HTTP/1.1
 Authorization: Bearer {{accessToken}}
 
-###
- 
-GET {{endpoint}}/auth/me HTTP/1.1
-Authorization: Bearer {{accessToken}}
