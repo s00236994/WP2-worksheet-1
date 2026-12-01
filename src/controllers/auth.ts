@@ -1,7 +1,18 @@
-import { Request, Response } from 'express';
+import { Request, Response, CookieOptions } from 'express';
 import { AuthService } from '../services/auth';
 
+const REFRESH_COOKIE = 'refreshToken';
 
+const refreshCookieOptions: CookieOptions = {
+    httpOnly: true,
+    secure: false,  // https only in production
+    sameSite: 'strict', // localhost:4200 -> localhost:3006 counts as same-site
+    path: '/api/v1/auth',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+};
+
+// clearCookie needs the same options except for maxAge
+const { maxAge, ...clearCookieOptions } = refreshCookieOptions;
 
 const authService = new AuthService();
 export class AuthController {
@@ -66,10 +77,12 @@ export class AuthController {
     login = async (req: Request, res: Response): Promise<void> => {
 
         const { email, password } = req.body;
-        const token = await authService.login(email, password);
+        const { accessToken, refreshToken } = await authService.login(email, password);
 
-        res.status(200).json({ token });
+        res.cookie(REFRESH_COOKIE, refreshToken, refreshCookieOptions);
+        res.status(200).json({ token: accessToken });
     };
+
 
 
     /**

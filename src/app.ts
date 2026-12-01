@@ -6,13 +6,15 @@ import swaggerUi from "swagger-ui-express";
 import { errorHandler } from "./middleware/error.middleware";
 import cors from "cors";
 import authRoutes from './routes/auth';
+import cookieParser from "cookie-parser";
+import { env } from "./config/env";
 
 export const app: Application = express();
 
-app.use(cors());
+app.use(cors( {origin: env.corsOrigin,   
+    credentials: true}))
 
-// Special code to add a delay - remove later
-app.use((_req, _res, next) => setTimeout(next, 2000)); 
+app.use(cookieParser());
 
 app.use(loggingMiddleware);
 
