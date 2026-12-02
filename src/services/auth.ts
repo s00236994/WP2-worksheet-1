@@ -154,5 +154,9 @@ export class AuthService {
         await RefreshTokenModel.deleteOne({ tokenHash: this.hashRefreshToken(refreshToken) });
     }
 
+    // Delete every refresh token this user has, so every device is logged out
+    async logoutAll(userId: string): Promise<void> {
+        await RefreshTokenModel.deleteMany({ userId });
+    }
 }
 

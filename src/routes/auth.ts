@@ -4,7 +4,7 @@ import { validate } from '../middleware/validate.middleware';
 import { registerZSchema } from '../models/users';
 import { loginZSchema } from '../models/users';
 import { authenticateJWT } from '../middleware/auth.middleware';
- 
+
 const router = Router();
 const authController = new AuthController();
 
@@ -18,5 +18,7 @@ router.get('/me', authenticateJWT, authController.me);
 router.post('/refresh', authController.refresh);
 
 router.post('/logout', authController.logout);
+
+router.post('/logout-all', authenticateJWT, authController.logoutAll);
 
 export default router;
